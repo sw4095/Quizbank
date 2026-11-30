@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T11:38:57Z",
+  "updated": "2026-11-30T11:48:03Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4161,6 +4161,26 @@
         "data/img/rivet-count-21.png"
       ],
       "created": 1796038737637
+    },
+    {
+      "id": "q1a22c4892a3gy2q4",
+      "q": "리벳이음에 있어서 코킹이 곤란한 판의 두께는?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "20mm 이하",
+        "15mm 이하",
+        "10mm 이하",
+        "5mm 이하"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/caulking-thickness-28.png"
+      ],
+      "created": 1796039283363
     }
   ]
 }
