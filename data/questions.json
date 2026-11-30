@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T08:18:16Z",
+  "updated": "2026-11-30T08:27:21Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -3879,6 +3879,46 @@
         "data/img/polytropic-n-3.png"
       ],
       "created": 1796026696949
+    },
+    {
+      "id": "q1a22b90d507qbjnm",
+      "q": "부재의 변형률의 단위와 열용량의 단위의 역수를 곱하면 어떻게 되는가?",
+      "a": "",
+      "e": "덧붙임: 변형률은 늘어난 길이 ÷ 처음 길이라서 단위가 없다(무차원).\n→ (단위 없음) × $\\dfrac{1}{\\text{J/K}}$ = $\\dfrac{K}{J}$",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "$\\dfrac{N}{K}$",
+        "$\\dfrac{K}{J}$",
+        "$\\dfrac{1}{J}$",
+        "$\\dfrac{1}{kg}$"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/heat-capacity-unit-4.png"
+      ],
+      "created": 1796027241735
+    },
+    {
+      "id": "q1a22b90d5081duix",
+      "q": "1보일러 마력에 대한 설명으로 옳은 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "100도의 물 15.65kg을 24시간 이내에 100도의 증기로 만들 수 있는 능력",
+        "0도의 물 15.65kg을 24시간 이내에 100도의 증기로 만들 수 있는 능력",
+        "100도의 물 1000kg을 1시간 이내에 100도의 증기로 만들 수 있는 능력",
+        "100도의 물 15.65kg을 1시간 이내에 100도의 증기로 만들 수 있는 능력"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/boiler-horsepower-5.png"
+      ],
+      "created": 1796027241736
     }
   ]
 }
