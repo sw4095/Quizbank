@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T11:15:32Z",
+  "updated": "2026-11-30T11:34:11Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4118,6 +4118,29 @@
         "data/img/rivet-efficiency-14.png"
       ],
       "created": 1796037332308
+    },
+    {
+      "id": "q1a22c3be0e90lgr7",
+      "q": "아래 그림의 리벳이음에서 리벳의 허용전단응력을 고려하여 가할 수 있는 최대하중 $W = 1000kN$, 리벳지름 $d = 10mm$일 때, 리벳의 허용전단응력($\\tau_a$)은?",
+      "a": "",
+      "e": "",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "$\\dfrac{3}{\\pi}$[GPa]",
+        "$\\dfrac{4}{\\pi}$[GPa]",
+        "$\\dfrac{5}{\\pi}$[GPa]",
+        "$\\dfrac{6}{\\pi}$[GPa]",
+        "$\\dfrac{7}{\\pi}$[GPa]"
+      ],
+      "correct": 1,
+      "qimgs": [
+        "data/img/rivet-shear-q20.png"
+      ],
+      "imgs": [
+        "data/img/rivet-shear-20.png"
+      ],
+      "created": 1796038451433
     }
   ]
 }
