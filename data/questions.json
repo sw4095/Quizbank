@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T11:03:38Z",
+  "updated": "2026-11-30T11:15:32Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4097,6 +4097,27 @@
         "data/img/rivet-fullering-09.png"
       ],
       "created": 1796036618831
+    },
+    {
+      "id": "q1a22c2acd54wvzo9",
+      "q": "강판에 인장하중이 작용하고 있을 때, 하중에 의해 파괴되는 강판의 효율과 리벳의 효율을 구하는 식으로 옳은 것은 각각 무엇인가? [단, $n$: 1피치 내 리벳의 개수, $d$: 리벳의 구멍 지름, $p$: 피치, $\\tau$: 전단응력, $\\sigma_t$: 인장응력, $t$: 판의 두께이다]",
+      "a": "",
+      "e": "덧붙임: 강판의 효율 식 유도 (1피치 폭 기준)\n· 구멍 뚫린 판의 인장강도 = $(p-d)t\\sigma_t$,  원래 판의 인장강도 = $pt\\sigma_t$\n· 강판의 효율 = $\\dfrac{(p-d)t\\sigma_t}{pt\\sigma_t} = 1-\\dfrac{d}{p}$",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "$1-\\dfrac{p}{d}$,  $\\dfrac{\\sigma_t\\frac{\\pi d^2}{4}n}{\\tau p t}$",
+        "$1-\\dfrac{d}{p}$,  $\\dfrac{\\sigma_t\\frac{\\pi d^2}{4}n}{\\tau p t}$",
+        "$p-\\dfrac{d}{p}$,  $\\dfrac{\\tau\\frac{\\pi d^2}{4}n}{\\sigma_t p t}$",
+        "$1-\\dfrac{d}{p}$,  $\\dfrac{\\tau\\frac{\\pi d^2}{4}n}{\\sigma_t p}$",
+        "$1-\\dfrac{d}{p}$,  $\\dfrac{\\tau\\frac{\\pi d^2}{4}n}{\\sigma_t p t}$"
+      ],
+      "correct": 4,
+      "qimgs": [],
+      "imgs": [
+        "data/img/rivet-efficiency-14.png"
+      ],
+      "created": 1796037332308
     }
   ]
 }
