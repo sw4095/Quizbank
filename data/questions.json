@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T08:27:21Z",
+  "updated": "2026-11-30T10:21:20Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -3919,6 +3919,26 @@
         "data/img/boiler-horsepower-5.png"
       ],
       "created": 1796027241736
+    },
+    {
+      "id": "q1a22bf92ec1surzg",
+      "q": "이상기체의 교축과정에서 초기 상태와 최종 상태의 엔탈피는 어떤 관계를 갖는가?",
+      "a": "",
+      "e": "",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "초기 상태 > 최종 상태",
+        "최종 상태 > 초기 상태",
+        "최종 상태 = 초기 상태",
+        "위 조건으로 판단할 수 없다."
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/throttling-enthalpy-8.png"
+      ],
+      "created": 1796034080449
     }
   ]
 }
