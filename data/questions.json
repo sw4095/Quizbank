@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T04:34:15Z",
+  "updated": "2026-11-30T08:09:37Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -3839,6 +3839,26 @@
         "data/img/heat-specific-heat-1.png"
       ],
       "created": 1796013255666
+    },
+    {
+      "id": "q1a22b8099d2ogwb6",
+      "q": "냉방능력 40[kW]급의 가스히트펌프의 성적계수(COP)가 2일 때, 가스소비량[N·m³/h]은? [단, 가스의 고위발열량은 20000[kcal/N·m³]로 계산]",
+      "a": "",
+      "e": "",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "0.43[N·m³/h]",
+        "0.86[N·m³/h]",
+        "1.72[N·m³/h]",
+        "3.44[N·m³/h]"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/gas-heatpump-cop-2.png"
+      ],
+      "created": 1796026178002
     }
   ]
 }
