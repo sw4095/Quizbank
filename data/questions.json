@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T09:39:15Z",
+  "updated": "2026-12-01T09:50:55Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -5097,6 +5097,312 @@
         "data/img/measure-25.png"
       ],
       "created": 1796117955193
+    },
+    {
+      "id": "q1a23103b2d9cax12",
+      "q": "다음 <보기>에서 설명하는 것과 가장 관련이 있는 것은?\n\n<보기>\n통과측은 전 길이에 대한 치수 또는 결정량이 동시에 검사되고 정지측은 각각의 치수가 따로따로 검사되어야 한다. 즉, 통과 측 게이지는 제품의 길이와 같은 원통상의 것이면 좋고 정지 측은 그 오차의 성질에 따라 선택해야 한다.",
+      "a": "",
+      "e": "덧붙임: 나머지 보기 설명\n② 아베의 원리: 표준자(눈금)와 재려는 물건을 같은 일직선(동일축선) 위에 두어야 측정 오차가 작아진다는 원리. 외측 마이크로미터는 이 원리를 지키고, 버니어캘리퍼스는 지키지 못한다.\n③ 삼선법(삼침법): 지름이 같은 와이어 3개를 나사산 홈에 끼우고 바깥지름을 마이크로미터로 재서 나사의 유효지름을 계산하는 방법. 원리가 아니라 측정법이다.\n④ 영위법: 재려는 양과 크기를 알고 있는 기준량을 맞대어, 지침이 0(영위)이 되도록 기준량을 조절해 재는 방법 (예: 윗접시 천칭). 반대로 지침이 움직인 양(편위)을 그대로 읽는 방법은 편위법 (예: 다이얼 게이지, 용수철 저울).",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "테일러의 원리",
+        "아베의 원리",
+        "삼선법",
+        "영위법"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-26.png"
+      ],
+      "created": 1796118655705
+    },
+    {
+      "id": "q1a23103b2da0jt0e",
+      "q": "다음 중 안지름 측정을 위해 사용되는 게이지로 가장 옳은 것은?",
+      "a": "",
+      "e": "덧붙임: 실제 게이지 사진 (해설 사진 다음 순서대로)\n1. 센터 게이지: 나사깎기 바이트 끝 각도(60° 등)와 센터 각도를 맞춰 보는 판.\n2. 반지름 게이지(R 게이지): 둥근 모서리에 대 보아 반지름을 확인하는 얇은 판 묶음.\n3. 틈새 게이지: 두께가 다른 얇은 강판 묶음. 틈에 끼워 보며 틈새를 잰다.\n실린더 게이지(안지름 측정)는 자유 이용 가능한 실물 사진을 찾지 못해 넣지 않았다. 다이얼 게이지가 위에 달린 긴 막대 끝을 구멍에 넣어 안지름을 재는 모양이다.\n사진 출처: Wikimedia Commons (FishTailGauges.jpg, Two radius gauges.jpg, Feeler gauge.jpg — 작성자 Selit)",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "센터 게이지",
+        "반지름 게이지",
+        "실린더 게이지",
+        "틈새 게이지"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-27.png",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/FishTailGauges.jpg?width=800",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Two_radius_gauges.jpg?width=800",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Feeler_gauge.jpg?width=800"
+      ],
+      "created": 1796118655706
+    },
+    {
+      "id": "q1a23103b2dbefrg6",
+      "q": "바이스의 크기는 무엇으로 표시하는가?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "조(jaw)의 폭으로 표시한다.",
+        "조(jaw)의 넓이로 표시한다.",
+        "조(jaw)의 중량으로 표시한다.",
+        "조(jaw)의 개수로 표시한다."
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-28.png"
+      ],
+      "created": 1796118655707
+    },
+    {
+      "id": "q1a23103b2dcts1yq",
+      "q": "다음 보기 중 경강에 사용하는 정(chisel)의 각도의 범위는?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "5~10°",
+        "10~20°",
+        "20~30°",
+        "30~40°",
+        "60~70°"
+      ],
+      "correct": 4,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-29.png"
+      ],
+      "created": 1796118655708
+    },
+    {
+      "id": "q1a23103b2dd6gipx",
+      "q": "수정 또는 유리로 만들어진 것을 이용한 것으로 광파간섭현상을 이용하여 평면도를 측정한다. 특히, 마이크로미터(micrometer)의 측정면에 대해 평면도 검사가 가능한 기기로 가장 적합한 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "다이얼 게이지",
+        "옵티컬플랫(광선정반)",
+        "오토콜리메이터",
+        "공구현미경"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-30.png"
+      ],
+      "created": 1796118655709
+    },
+    {
+      "id": "q1a23103b2de9iyx1",
+      "q": "다음 중 금긋기 작업에 사용되는 금긋기 공구로 옳지 못한 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "직각자",
+        "서피스 게이지",
+        "V블록",
+        "수준기"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-31.png"
+      ],
+      "created": 1796118655710
+    },
+    {
+      "id": "q1a23103b2dfz2d8t",
+      "q": "다음 중 줄눈의 크기를 옳게 비교한 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "황목 > 중목 > 세목 > 유목",
+        "유목 > 황목 > 세목 > 중목",
+        "황목 > 세목 > 중목 > 유목",
+        "유목 > 중목 > 세목 > 황목"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-32.png"
+      ],
+      "created": 1796118655711
+    },
+    {
+      "id": "q1a23103b2e0w4s4w",
+      "q": "다음 <조건>을 보고 탭구멍의 드릴 지름을 계산하라.\n\n<조건>\n$M10 \\times 1.5$",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "8.5mm",
+        "9.5mm",
+        "10.5mm",
+        "11.5mm"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-33.png"
+      ],
+      "created": 1796118655712
+    },
+    {
+      "id": "q1a23103b2e1rhwsr",
+      "q": "탭작업 중 탭이 부러지는 원인으로 옳지 못한 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "구멍이 작을 때",
+        "탭이 구멍의 바닥에 닿아 충격을 받았을 때",
+        "구멍이 바르지 못할 때",
+        "구멍이 클 때",
+        "칩의 배출이 불량할 때"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-34.png"
+      ],
+      "created": 1796118655713
+    },
+    {
+      "id": "q1a23103b2e24dw02",
+      "q": "다음 중 수나사를 가공하는 공구로 옳은 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "다이스",
+        "탭",
+        "스크레이퍼",
+        "줄"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-35.png"
+      ],
+      "created": 1796118655714
+    },
+    {
+      "id": "q1a23103b2e3pjc7z",
+      "q": "다음 <보기>에서 기어의 이두께를 측정하는 방법으로 옳은 것만을 모두 고르면 몇 개인가?\n\n<보기>\n활줄, 반경법, 직경법, 걸치기, 오우버 핀법",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "1개",
+        "2개",
+        "3개",
+        "4개"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-36.png"
+      ],
+      "created": 1796118655715
+    },
+    {
+      "id": "q1a23103b2e4fh0mk",
+      "q": "KS규정에서 정한 정밀측정 기준으로 가장 옳은 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "온도: 10℃, 습도: 48%, 기압: 760mmHg",
+        "온도: 20℃, 습도: 48%, 기압: 760mmHg",
+        "온도: 10℃, 습도: 58%, 기압: 760mmHg",
+        "온도: 20℃, 습도: 58%, 기압: 760mmHg"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-37.png"
+      ],
+      "created": 1796118655716
+    },
+    {
+      "id": "q1a23103b2e5rztog",
+      "q": "다음 <보기>에서 설명하는 각도 측정기의 종류로 옳은 것은?\n\n<보기>\n액체와 기포가 들어 있는 유리관 속에 있는 기포의 위치에 의하여 수평면에서 기울기를 측정하는 액체식 각도 측정기이다.",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "사인바",
+        "오토콜리메이터",
+        "수준기",
+        "탄젠트바"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-38.png"
+      ],
+      "created": 1796118655717
+    },
+    {
+      "id": "q1a23103b2e619rsd",
+      "q": "블록 게이지에서 필요로 하는 치수에 2개 이상의 블록 게이지를 밀착 접촉시키는 방법으로 조합되는 개수를 최소로 하여 오차를 방지하는 작업은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "사진법",
+        "링깅",
+        "헤밍",
+        "시밍"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-39.png"
+      ],
+      "created": 1796118655718
+    },
+    {
+      "id": "q1a23103b2e7eh6he",
+      "q": "다음 중 리머작업에 사용되는 리머의 종류로 옳지 못한 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "핸드리머",
+        "테이퍼리머",
+        "탭리머",
+        "팽창리머",
+        "셸리머"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-40.png"
+      ],
+      "created": 1796118655719
     }
   ]
 }
