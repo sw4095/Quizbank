@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:11:38Z",
+  "updated": "2026-12-01T08:13:30Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4726,6 +4726,26 @@
         "data/img/bach-rivet-33.png"
       ],
       "created": 1796112698372
+    },
+    {
+      "id": "q1a230aa81baqgeua",
+      "q": "다음 중 금속의 용융점 이하의 온도이지만 미세한 조직의 변화가 발생하는 부분은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "용착부",
+        "용착금속부",
+        "용접금속부",
+        "변질부"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/weld-haz-35.png"
+      ],
+      "created": 1796112810426
     }
   ]
 }
