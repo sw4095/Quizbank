@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:18:18Z",
+  "updated": "2026-12-01T08:18:37Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4786,6 +4786,27 @@
         "data/img/overlap-42.png"
       ],
       "created": 1796113098741
+    },
+    {
+      "id": "q1a230af30cdrahou",
+      "q": "다음 중 직류아크용접기에 해당되는 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "탭전환형 용접기",
+        "정류기식 용접기",
+        "가동철심형 용접기",
+        "가동코일형 용접기",
+        "가포화 리액터형 용접기"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/dc-arc-welder-43.png"
+      ],
+      "created": 1796113117389
     }
   ]
 }
