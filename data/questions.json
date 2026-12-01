@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:24:33Z",
+  "updated": "2026-12-01T09:39:15Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4952,6 +4952,151 @@
         "data/img/fusion-pressure-weld-57.png"
       ],
       "created": 1796113473238
+    },
+    {
+      "id": "q1a230f90273o0s20",
+      "q": "다음 보기에 나열된 공차의 종류로 옳은 것은?\n\n<보기>\n진원도, 원통도, 선의 윤곽도, 면의 윤곽도",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "자세공차",
+        "모양공차",
+        "위치공차",
+        "흔들림 공차"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-19.png"
+      ],
+      "created": 1796117955187
+    },
+    {
+      "id": "q1a230f90274ax3gf",
+      "q": "다음 <보기> 중 비교측정기만을 모두 고르면 몇 개인가?\n\n<보기>\n㉠ 공기 마이크로미터  ㉡ 버니어캘리퍼스  ㉢ 옵티미터  ㉣ 마이크로미터  ㉤ 다이얼 게이지  ㉥ 전기 마이크로미터",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "2개",
+        "3개",
+        "4개",
+        "5개"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-20.png"
+      ],
+      "created": 1796117955188
+    },
+    {
+      "id": "q1a230f90275ej3r5",
+      "q": "삼침법에 의해 미터나사의 유효지름을 측정하고자 할 때, 유효지름($d_e$)을 계산하기 위한 식은? [단, $M$: 3침 삽입 후 바깥지름, $d$: 와이어의 지름, $p$: 나사의 피치]",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "$d_e = M + 3d + 0.866025p$",
+        "$d_e = M - 3d + 0.866025p$",
+        "$d_e = M - 3d - 0.866025p$",
+        "$d_e = M - 3d - 0.766025p$",
+        "$d_e = M - 3d + 0.766025p$"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-21.png"
+      ],
+      "created": 1796117955189
+    },
+    {
+      "id": "q1a230f90276dmdtn",
+      "q": "다음 <보기>에서 설명하는 것과 가장 관련이 있는 것은?\n\n<보기>\n표준자와 피측정물은 동일축선상에 있어야 한다.",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "테일러의 원리",
+        "아베의 원리",
+        "삼선법",
+        "영위법"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-22.png"
+      ],
+      "created": 1796117955190
+    },
+    {
+      "id": "q1a230f90277bi9un",
+      "q": "블록 게이지의 등급 중에서 검사용을 뜻하는 것으로 옳은 것은?",
+      "a": "",
+      "e": "",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "AA형",
+        "A형",
+        "B형",
+        "C형"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-23.png"
+      ],
+      "created": 1796117955191
+    },
+    {
+      "id": "q1a230f90278y1feq",
+      "q": "다음 중 구멍용 한계게이지의 종류로 옳지 못한 것은?",
+      "a": "",
+      "e": "덧붙임: 실제 게이지 사진 (아래 사진 순서대로, 해설 사진 다음)\n1. 원통형 플러그 게이지 (구멍용): 양 끝이 통과측·정지측인 원통 막대. 구멍에 꽂아서 검사한다.\n2. 스냅 게이지 (축용): C자 모양 틀의 벌어진 입구로 축을 끼워서 검사한다.\n3. 링 게이지 (축용): 가운데 구멍에 축을 끼워 검사하는 고리. 사진은 나사용 링 게이지(정지측).\n판형 플러그 게이지·평게이지·봉게이지는 자유 이용 가능한 실물 사진을 찾지 못해 넣지 않았다.\n사진 출처: Wikimedia Commons — 1·2 Glenn McKechnie (CC BY-SA 3.0), 3 Christoph Baumgartinger (CC BY-SA 2.5)",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "판형 플러그 게이지",
+        "평게이지",
+        "링게이지",
+        "원통형 플러그 게이지"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-24.png",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/GaugePlugSpecialGoNoGo.jpg?width=800",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/GaugeGapPlainGoNoGo.jpg?width=800",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Not_Go_Ring.JPG?width=800"
+      ],
+      "created": 1796117955192
+    },
+    {
+      "id": "q1a230f90279j4vkn",
+      "q": "다음 중 표면거칠기를 측정하는 방법으로 옳지 못한 것은?",
+      "a": "",
+      "e": "덧붙임: 보기별 측정 방법\n① 촉침법: 끝이 아주 뾰족한 다이아몬드 바늘(촉침)로 표면을 따라 긁듯이 지나가며, 바늘이 오르내리는 높낮이를 전기 신호로 확대해 거칠기를 잰다. 가장 많이 쓰는 방법.\n② 광파간섭법: 빛을 표면에 비추면 생기는 간섭 무늬(줄무늬)의 휘어짐으로 아주 매끈한 면의 미세한 요철을 잰다.\n③ 표준편과의 비교측정법: 거칠기 값을 알고 있는 표준 시편과 눈으로 보거나 손톱으로 긁어 비교해 판단한다. 간단하지만 정밀도는 낮다.\n④ 광절단법: 표면에 얇은 띠 모양의 빛을 비스듬히 비추면 요철을 따라 빛의 선이 굽는다. 이 굽은 선을 현미경으로 보고 거칠기를 잰다.\n⑤ 삼선법(삼침법): 나사의 유효지름을 재는 방법이라 표면거칠기 측정법이 아니다. → 정답",
+      "type": "mach",
+      "core": false,
+      "choices": [
+        "촉침법",
+        "광파간섭법",
+        "표준편과의 비교측정법",
+        "광절단법",
+        "삼선법"
+      ],
+      "correct": 4,
+      "qimgs": [],
+      "imgs": [
+        "data/img/measure-25.png"
+      ],
+      "created": 1796117955193
     }
   ]
 }
