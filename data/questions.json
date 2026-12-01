@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:18:37Z",
+  "updated": "2026-12-01T08:19:23Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4807,6 +4807,28 @@
         "data/img/dc-arc-welder-43.png"
       ],
       "created": 1796113117389
+    },
+    {
+      "id": "q1a230afe6878dyel",
+      "q": "아래 그림의 용접 기호 중에서 플러그 용접을 나타내는 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "(가)",
+        "(나)",
+        "(다)",
+        "(라)"
+      ],
+      "correct": 2,
+      "qimgs": [
+        "data/img/weld-symbol-q47.png"
+      ],
+      "imgs": [
+        "data/img/weld-symbol-47.png"
+      ],
+      "created": 1796113163911
     }
   ]
 }
