@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:21:20Z",
+  "updated": "2026-12-01T08:21:56Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4891,6 +4891,27 @@
         "data/img/ac-dc-welder-52.png"
       ],
       "created": 1796113280323
+    },
+    {
+      "id": "q1a230b23a72ry0m8",
+      "q": "용접변형을 방지하기 위한 방법으로 적절하지 않은 것은?",
+      "a": "",
+      "e": "덧붙임: ③ 국부 긴장법은 용접변형 방지 방법에 없다. (억제법, 역변형법, 냉각·가열법, 교정법만 해당)",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "억제법(control method)",
+        "역변형법(predistortion method)",
+        "국부 긴장법(local shrinking method)",
+        "교정법(reforming method)",
+        "가열법(heating method)"
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/weld-distortion-53.png"
+      ],
+      "created": 1796113316466
     }
   ]
 }
