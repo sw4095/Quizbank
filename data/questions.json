@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:19:23Z",
+  "updated": "2026-12-01T08:20:00Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4829,6 +4829,28 @@
         "data/img/weld-symbol-47.png"
       ],
       "created": 1796113163911
+    },
+    {
+      "id": "q1a230b075107y6sj",
+      "q": "두 재료를 천천히 가까이 접촉시키면 접촉면에 단락 대전류가 흘러 예열되고 이를 반복하여 접촉면이 적당한 온도로 가열되었을 때, 강한 압력을 주어 압접하는 방법은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "업셋 용접",
+        "플래시 용접",
+        "퍼커션 용접",
+        "점 용접"
+      ],
+      "correct": 1,
+      "qimgs": [
+        "data/img/flash-weld-q49.png"
+      ],
+      "imgs": [
+        "data/img/flash-weld-49.png"
+      ],
+      "created": 1796113200400
     }
   ]
 }
