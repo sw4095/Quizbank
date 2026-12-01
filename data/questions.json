@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:20:39Z",
+  "updated": "2026-12-01T08:21:20Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4871,6 +4871,26 @@
         "data/img/gas-weld-forehand-50.png"
       ],
       "created": 1796113239033
+    },
+    {
+      "id": "q1a230b1ad43erync",
+      "q": "교류 용접기에 대한 설명으로 옳지 않은 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "소음이 있고 회전부 고장이 많다.",
+        "전류 전압이 교번하므로 아크가 불안정하다.",
+        "무부하 전압이 직류보다 크고 전격의 위험이 크다.",
+        "가격이 저렴하고 유지·보수·점검에 직류보다 시간이 덜 걸린다."
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/ac-dc-welder-52.png"
+      ],
+      "created": 1796113280323
     }
   ]
 }
