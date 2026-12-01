@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T07:18:09Z",
+  "updated": "2026-12-01T07:20:09Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4648,6 +4648,64 @@
         "data/img/gibbs-clapeyron-28.png"
       ],
       "created": 1796109489325
+    },
+    {
+      "id": "q1a23079ab823yqcd",
+      "q": "엔트로피에 대한 설명으로 옳지 못한 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "엔트로피는 경로함수가 아니다.",
+        "순환과정에서 계의 엔트로피 변화는 0보다 크다.",
+        "비가역과정에서 계와 주위의 총합 엔트로피는 증가한다.",
+        "엔트로피는 열역학적 계의 유용하지 않은(일로 변환할 수 없는) 에너지의 흐름을 설명할 때 사용되는 상태량이다."
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/entropy-29.png"
+      ],
+      "created": 1796109609858
+    },
+    {
+      "id": "q1a23079ab836yyby",
+      "q": "70℃의 물 1kg을 100℃의 수증기로 만드는 데 필요한 열량은 얼마인가?",
+      "a": "",
+      "e": "정답 ① 569kcal\n70℃ 물 → 100℃ 물 → 100℃ 수증기, 두 단계로 나눠 더한다.\n\n1. 현열 (온도를 올리는 열): 70℃ → 100℃\n$Q_1 = m \\times c \\times \\Delta T = 1 \\times 1 \\times (100-70) = 30$kcal\n(물의 비열 c = 1kcal/kg·℃)\n\n2. 잠열 (온도는 그대로, 물 → 수증기로 상태만 바꾸는 열): 100℃ 물 → 100℃ 수증기\n$Q_2 = m \\times r = 1 \\times 539 = 539$kcal\n(물의 증발잠열 r = 539kcal/kg)\n\n3. 합계: $Q = 30 + 539 = 569$kcal\n\n참고: 0℃ 물이었다면 100 + 539 = 639kcal. 처음 온도에 따라 현열만 달라지고 잠열 539는 그대로다.\n핵심: '물 → 수증기' 문제는 현열 + 잠열(539)로 나눠서 더한다.",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "569kcal",
+        "628kcal",
+        "669kcal",
+        "728kcal"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [],
+      "created": 1796109609859
+    },
+    {
+      "id": "q1a23079ab84y3yg7",
+      "q": "물 1lb를 1℃ 올리는 데 필요한 열량은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "1chu",
+        "1btu",
+        "1kcal",
+        "1J"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/chu-btu-31.png"
+      ],
+      "created": 1796109609860
     }
   ]
 }
