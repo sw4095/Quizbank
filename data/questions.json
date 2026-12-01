@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T06:54:35Z",
+  "updated": "2026-12-01T07:00:18Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4590,6 +4590,24 @@
         "data/img/entropy-isothermal-22.png"
       ],
       "created": 1796108075838
+    },
+    {
+      "id": "q1a230677e51no2re",
+      "q": "탄소 3[kg]이 완전 연소할 때, 생성되는 CO₂가스의 양은 몇 [kg]인가?",
+      "a": "",
+      "e": "정답 ② 11kg\n1. 반응식: C + O₂ → CO₂ (탄소 1개 + 산소 1개 → 이산화탄소 1개)\n2. 분자량(1kmol의 질량): C = 12kg, O₂ = 32kg, CO₂ = 12 + 32 = 44kg\n→ 탄소 12kg이 완전 연소하면 CO₂ 44kg이 생긴다.\n3. 비례식: 12 : 44 = 3 : x\n→ $x = \\dfrac{44 \\times 3}{12} = 11$kg\n\n다른 보기 확인\n① 6kg: 탄소 질량의 2배로 잘못 계산한 값\n③ 12kg: 탄소 1kmol의 질량을 그대로 쓴 값\n④ 44kg: 탄소 12kg(1kmol)이 탈 때의 CO₂ 양. 이 문제는 탄소가 3kg이므로 그 $\\dfrac{1}{4}$인 11kg",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "6kg",
+        "11kg",
+        "12kg",
+        "44kg"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [],
+      "created": 1796108418641
     }
   ]
 }
