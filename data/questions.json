@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T08:20:00Z",
+  "updated": "2026-12-01T08:20:39Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4851,6 +4851,26 @@
         "data/img/flash-weld-49.png"
       ],
       "created": 1796113200400
+    },
+    {
+      "id": "q1a230b10bf99oxgv",
+      "q": "다음 중 가스용접에서 사용되는 용융법 중 전진법과 후진법에 대한 설명으로 옳은 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "전진법의 열이용률이 후진법보다 좋다.",
+        "전진법의 용접속도가 후진법보다 빠르다.",
+        "후진법의 산화 정도가 전진법보다 양호하다.",
+        "후진법의 기계적 성질은 전진법보다 나쁘다."
+      ],
+      "correct": 2,
+      "qimgs": [],
+      "imgs": [
+        "data/img/gas-weld-forehand-50.png"
+      ],
+      "created": 1796113239033
     }
   ]
 }
