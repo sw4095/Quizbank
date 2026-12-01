@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T07:20:09Z",
+  "updated": "2026-12-01T08:11:38Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4706,6 +4706,26 @@
         "data/img/chu-btu-31.png"
       ],
       "created": 1796109609860
+    },
+    {
+      "id": "q1a230a8cc04at6u5",
+      "q": "양쪽 덮개판 이음, 2줄 리벳의 경우 바하(bach)의 경험식에 따른 리벳의 지름[mm]은 얼마인가? [단, 강판의 두께는 $72mm$이다]",
+      "a": "",
+      "e": "",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "53",
+        "54",
+        "55",
+        "56"
+      ],
+      "correct": 1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/bach-rivet-33.png"
+      ],
+      "created": 1796112698372
     }
   ]
 }
