@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T06:45:37Z",
+  "updated": "2026-12-01T06:54:35Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -4570,6 +4570,26 @@
         "data/img/thermo-20.png"
       ],
       "created": 1796107537053
+    },
+    {
+      "id": "q1a23062433eeeper",
+      "q": "이상기체의 부피가 2배로 된다면, 엔트로피의 변화는 어떻게 되는가? [단, 등온과정이다]",
+      "a": "",
+      "e": "덧붙임: 마지막 단계까지 정리 (1kg 기준)\n· 등온이라 내부에너지 변화 $dU = 0$ → 받은 열 = 한 일 → $Q = W = RT\\ln\\dfrac{V_2}{V_1} = RT\\ln 2$\n· 온도가 일정하므로 $\\Delta S = \\dfrac{Q}{T} = \\dfrac{RT\\ln 2}{T} = R\\ln 2$\n(또는 공식에 바로 대입: $\\Delta S = C_v\\ln\\dfrac{T_2}{T_1} + R\\ln\\dfrac{V_2}{V_1} = 0 + R\\ln 2$)",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "$\\Delta S = R\\ln 2$",
+        "$\\Delta S = R\\ln\\dfrac{1}{2}$",
+        "$\\Delta S = R\\ln 4$",
+        "$\\Delta S = 0$"
+      ],
+      "correct": 0,
+      "qimgs": [],
+      "imgs": [
+        "data/img/entropy-isothermal-22.png"
+      ],
+      "created": 1796108075838
     }
   ]
 }
