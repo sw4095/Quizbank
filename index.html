@@ -377,7 +377,7 @@ E: 해설 (선택, 여러 줄 가능)
   <section id="view-admin" hidden>
     <div class="card" id="loginCard">
       <h2>관리자 로그인</h2>
-      <p class="hint" style="margin:0">문제는 누구나 볼 수 있고, 추가·수정·삭제는 이 저장소에 쓰기 권한이 있는 GitHub 토큰으로 로그인한 사람만 할 수 있어요. 토큰은 이 기기의 브라우저에만 저장돼요.</p>
+      <p class="hint" style="margin:0">문제는 누구나 볼 수 있고, 추가·수정·삭제는 이 저장소에 쓰기 권한이 있는 GitHub 토큰으로 로그인한 사람만 할 수 있어요. 토큰은 이 기기의 브라우저에만 저장돼요. 로그인한 기기끼리는 학습 기록(안 보기·맞음/틀림 횟수)도 공유돼요.</p>
       <form id="loginForm">
         <div class="grid2">
           <div class="field"><label for="inOwner">GitHub 아이디</label><input type="text" id="inOwner" autocomplete="username" spellcheck="false"></div>
@@ -402,6 +402,7 @@ E: 해설 (선택, 여러 줄 가능)
     <div class="card" id="adminCard" hidden>
       <h2>관리자로 로그인됨</h2>
       <p class="hint" style="margin:0" id="adminInfo"></p>
+      <p class="hint" style="margin:0" id="syncInfo"></p>
       <p class="hint" style="margin:0">저장하면 저장소에 바로 기록되고, 다른 사람 화면에는 사이트가 다시 배포된 뒤(보통 1분 안팎) 보여요.</p>
       <div class="row">
         <button class="btn" type="button" id="reloadBtn">저장소에서 다시 불러오기</button>
@@ -489,18 +490,19 @@ E: 해설 (선택, 여러 줄 가능)
   }
   const encPath = (p) => p.split("/").map(encodeURIComponent).join("/");
 
-  async function ghGetJSONFile(path) {
-    const meta = await gh("/contents/" + encPath(path) + "?ref=" + encodeURIComponent(admin.branch));
+  async function ghGetJSONFile(path, branch) {
+    branch = branch || admin.branch;
+    const meta = await gh("/contents/" + encPath(path) + "?ref=" + encodeURIComponent(branch));
     if (meta.status === 404) return { sha: null, data: null };
     if (!meta.ok) throw ghError(meta, "파일 정보를 읽지 못했어요");
     const m = await meta.json();
-    const raw = await gh("/contents/" + encPath(path) + "?ref=" + encodeURIComponent(admin.branch), { headers: { "Accept": "application/vnd.github.raw+json" } });
+    const raw = await gh("/contents/" + encPath(path) + "?ref=" + encodeURIComponent(branch), { headers: { "Accept": "application/vnd.github.raw+json" } });
     if (!raw.ok) throw ghError(raw, "파일을 읽지 못했어요");
     const text = await raw.text();
     return { sha: m.sha, data: text.trim() ? JSON.parse(text) : null };
   }
-  async function ghPut(path, b64, message, sha) {
-    const body = { message, content: b64, branch: admin.branch };
+  async function ghPut(path, b64, message, sha, branch) {
+    const body = { message, content: b64, branch: branch || admin.branch };
     if (sha) body.sha = sha;
     const r = await gh("/contents/" + encPath(path), { method: "PUT", body });
     if (!r.ok) throw ghError(r, "저장하지 못했어요");
@@ -840,9 +842,7 @@ E: 해설 (선택, 여러 줄 가능)
       picked = i;
       const it = questions.find(x => x.id === current);
       if (it && it.correct >= 0) {
-        const bucket = i === it.correct ? progress.right : progress.wrong;
-        bucket[it.id] = (bucket[it.id] || 0) + 1;
-        saveProgress();
+        bumpProgress(i === it.correct ? "right" : "wrong", it.id);
       }
     }
     revealed = true; renderQuiz();
@@ -882,12 +882,11 @@ E: 해설 (선택, 여러 줄 가능)
   function next(it, drop) {
     lastId = it.id; sessionCount++;
     markDone(it.id);
-    progress.reviews[it.id] = reviewsOf(it.id) + 1;
-    if (drop) progress.off[it.id] = true;
-    saveProgress();
+    bumpProgress("reviews", it.id);
+    if (drop) setOff(it.id, true);
     current = null; revealed = false; picked = -1;
     render();
-    if (drop) showToast("이 문제는 이 기기에서 더 이상 출제되지 않아요.", () => { delete progress.off[it.id]; saveProgress(); render(); });
+    if (drop) showToast(admin ? "이 문제는 더 이상 출제되지 않아요." : "이 문제는 이 기기에서 더 이상 출제되지 않아요.", () => { setOff(it.id, false); render(); });
   }
 
   document.addEventListener("keydown", (e) => {
@@ -1224,7 +1223,7 @@ E: 해설 (선택, 여러 줄 가능)
         rv ? el("span", { class: "hint", text: "본 횟수 " + rv }) : null,
         (() => { const sc = scoreEl(it.id); if (sc) sc.classList.add("hint"); return sc; })(),
         el("span", { class: "spacer" }),
-        el("button", { class: "btn small", text: off ? "다시 출제" : "출제 제외", onclick: () => { if (off) delete progress.off[it.id]; else progress.off[it.id] = true; saveProgress(); render(); } }),
+        el("button", { class: "btn small", text: off ? "다시 출제" : "출제 제외", onclick: () => { setOff(it.id, !off); render(); } }),
         admin ? el("button", { class: "btn small", text: "수정", onclick: () => { editReturn = "list"; startEdit(it); } }) : null,
         !admin ? null : confirmDel === it.id
           ? el("button", { class: "btn small drop", text: "정말 삭제", onclick: () => { confirmDel = null; removeQuestion(it); } })
@@ -1242,6 +1241,7 @@ E: 해설 (선택, 여러 줄 가능)
     $("tabAdd").hidden = !admin;
     $("loginCard").hidden = !!admin;
     $("adminCard").hidden = !admin;
+    renderSyncInfo();
     if (admin) $("adminInfo").textContent = "저장소: " + admin.owner + "/" + admin.repo + " (" + admin.branch + " 브랜치)";
     else {
       const g = guessRepo();
@@ -1266,6 +1266,7 @@ E: 해설 (선택, 여러 줄 가능)
       $("inToken").value = ""; $("loginMsg").textContent = "";
       ready = false; render();
       await loadQuestions();
+      syncProgress();
       setView("add");
     } catch (err) { $("loginMsg").textContent = friendly(err); }
     $("loginBtn").disabled = false;
@@ -1275,6 +1276,110 @@ E: 해설 (선택, 여러 줄 가능)
     endEdit(); ready = false; render(); loadQuestions(); setView("quiz");
   });
   $("reloadBtn").addEventListener("click", async () => { ready = false; render(); await loadQuestions(); showToast("다시 불러왔어요.", null); });
+
+  // ================= 학습 기록 동기화 (기기끼리 공유) =================
+  // 관리자 토큰이 있는 기기는 학습 기록을 저장소의 progress 브랜치 data/progress.json 에 함께 저장한다.
+  // (main 브랜치가 아니라서 저장해도 사이트가 다시 배포되지 않음)
+  // 아직 올리지 못한 변화는 pending 에 '증가분'으로 모아 두었다가, 최신 파일에 더해서 올린다 → 두 기기 기록이 합쳐짐.
+  const PROG_PATH = "data/progress.json", PROG_BRANCH = "progress";
+  const PENDKEY = "quizbank.progress.pending.v1", SEEDKEY = "quizbank.progress.seeded.v1";
+  const KINDS = ["reviews", "right", "wrong"];
+  const emptyProg = () => ({ off: {}, reviews: {}, right: {}, wrong: {} });
+  let pending = emptyProg();
+  try { const pp = JSON.parse(localStorage.getItem(PENDKEY) || "null"); if (pp && pp.off) pending = Object.assign(emptyProg(), pp); } catch (e) {}
+  const savePending = () => { try { localStorage.setItem(PENDKEY, JSON.stringify(pending)); } catch (e) {} };
+  // 처음 동기화 전에는 모든 기록이 progress 에만 있고, 처음 동기화 때 통째로 올린다 (두 번 세지 않도록)
+  const isSeeded = () => { try { return !!localStorage.getItem(SEEDKEY); } catch (e) { return false; } };
+  function seedPendingOnce() {
+    // 처음 동기화할 때: 이 기기에 이미 쌓인 기록을 통째로 올릴 몫으로 넣는다 (다른 기기 기록과 합쳐짐)
+    try { if (localStorage.getItem(SEEDKEY)) return; } catch (e) { return; }
+    KINDS.forEach(k => Object.keys(progress[k] || {}).forEach(id => { pending[k][id] = (pending[k][id] || 0) + (progress[k][id] || 0); }));
+    Object.keys(progress.off || {}).forEach(id => { if (progress.off[id]) pending.off[id] = true; });
+    savePending();
+    try { localStorage.setItem(SEEDKEY, "1"); } catch (e) {}
+  }
+  function bumpProgress(kind, id) {
+    progress[kind][id] = (progress[kind][id] || 0) + 1; saveProgress();
+    if (isSeeded()) { pending[kind][id] = (pending[kind][id] || 0) + 1; savePending(); }
+    scheduleSync();
+  }
+  function setOff(id, val) {
+    if (val) progress.off[id] = true; else delete progress.off[id];
+    saveProgress();
+    if (isSeeded()) { pending.off[id] = !!val; savePending(); }
+    scheduleSync();
+  }
+  function normProg(d) {
+    const p = emptyProg();
+    if (d && typeof d === "object") ["off"].concat(KINDS).forEach(k => { if (d[k] && typeof d[k] === "object") p[k] = Object.assign({}, d[k]); });
+    return p;
+  }
+  function applyPending(base, pd) {
+    const p = normProg(base);
+    KINDS.forEach(k => Object.keys(pd[k]).forEach(id => { p[k][id] = (p[k][id] || 0) + pd[k][id]; }));
+    Object.keys(pd.off).forEach(id => { if (pd.off[id]) p.off[id] = true; else delete p.off[id]; });
+    return p;
+  }
+  const pendingEmpty = (pd) => !Object.keys(pd.off).length && KINDS.every(k => !Object.keys(pd[k]).length);
+  let syncTimer = null, syncing = false, syncAgain = false, lastSync = null, syncFail = "";
+  function scheduleSync(ms) {
+    if (!admin) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncProgress, ms == null ? 2500 : ms);
+  }
+  async function ensureProgBranch() {
+    const r = await gh("/git/ref/heads/" + PROG_BRANCH);
+    if (r.ok) return;
+    if (r.status !== 404) throw ghError(r, "기록 브랜치 확인 실패");
+    const m = await gh("/git/ref/heads/" + encodeURIComponent(admin.branch));
+    if (!m.ok) throw ghError(m, "기록 브랜치 확인 실패");
+    const sha = (await m.json()).object.sha;
+    const c = await gh("/git/refs", { method: "POST", body: { ref: "refs/heads/" + PROG_BRANCH, sha } });
+    if (!c.ok && c.status !== 422) throw ghError(c, "기록 브랜치를 만들지 못했어요");
+  }
+  async function syncProgress() {
+    if (!admin) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true; renderSyncInfo();
+    try {
+      seedPendingOnce();
+      await ensureProgBranch();
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const cur = await ghGetJSONFile(PROG_PATH, PROG_BRANCH);
+        const remote = normProg(cur.data);
+        const snap = JSON.parse(JSON.stringify(pending));
+        let merged = remote;
+        if (!pendingEmpty(snap)) {
+          merged = applyPending(remote, snap);
+          const json = JSON.stringify(Object.assign({ version: 1, updated: new Date().toISOString() }, merged)) + "\n";
+          try { await ghPut(PROG_PATH, b64encodeText(json), "학습 기록 저장", cur.sha, PROG_BRANCH); }
+          catch (e) { if (e.status === 409 || e.status === 422) continue; throw e; }
+          // 올린 만큼 pending 에서 빼기 (기다리는 동안 새로 생긴 변화는 남김)
+          KINDS.forEach(k => Object.keys(snap[k]).forEach(id => { const v = (pending[k][id] || 0) - snap[k][id]; if (v > 0) pending[k][id] = v; else delete pending[k][id]; }));
+          Object.keys(snap.off).forEach(id => { if (pending.off[id] === snap.off[id]) delete pending.off[id]; });
+          savePending();
+        }
+        const view = applyPending(merged, pending);
+        const changed = JSON.stringify(view) !== JSON.stringify(normProg(progress));
+        progress = view; saveProgress();
+        lastSync = new Date(); syncFail = "";
+        if (changed && ready) render();
+        break;
+      }
+    } catch (e) { syncFail = friendly(e); }
+    syncing = false; renderSyncInfo();
+    if (syncAgain) { syncAgain = false; scheduleSync(500); }
+  }
+  function renderSyncInfo() {
+    const box = $("syncInfo"); if (!box) return;
+    if (!admin) { box.textContent = ""; return; }
+    const two = (n) => String(n).padStart(2, "0");
+    box.textContent = "학습 기록(안 보기·맞음/틀림 횟수)을 기기끼리 공유하는 중 · " +
+      (syncing ? "동기화하는 중…" : syncFail ? "동기화 실패: " + syncFail + " (다음에 다시 시도해요)" :
+       lastSync ? "마지막 동기화 " + two(lastSync.getHours()) + ":" + two(lastSync.getMinutes()) : "곧 동기화해요");
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") scheduleSync(300); });
+  window.addEventListener("focus", () => scheduleSync(300));
 
   // ================= 공통 =================
   let toastTimer = null;
@@ -1303,7 +1408,7 @@ E: 해설 (선택, 여러 줄 가능)
 
   renderChoices();
   render();
-  loadQuestions();
+  loadQuestions().then(() => { if (admin) syncProgress(); });
 })();
 </script>
 </body>
