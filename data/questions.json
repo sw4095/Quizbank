@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T08:55:19Z",
+  "updated": "2026-12-07T09:00:13Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -5686,6 +5686,28 @@
         "data/img/weld-79.png"
       ],
       "created": 1796633719322
+    },
+    {
+      "id": "q1a24fbb6e1ekgue4",
+      "q": "아래의 그림처럼 맞대기 용접을 할 경우, 인장력 $P = 64000kgf$에 대한 인장응력($kgf/cm^2$)은?",
+      "a": "",
+      "e": "",
+      "type": "calc",
+      "core": false,
+      "choices": [
+        "200",
+        "400",
+        "800",
+        "1600"
+      ],
+      "correct": 2,
+      "qimgs": [
+        "data/img/butt-weld-q82.png"
+      ],
+      "imgs": [
+        "data/img/butt-weld-82.png"
+      ],
+      "created": 1796634013214
     }
   ]
 }
