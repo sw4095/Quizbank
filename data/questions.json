@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T06:05:07Z",
+  "updated": "2026-12-07T04:20:46Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -5445,6 +5445,23 @@
         "data/img/rankine-34.png"
       ],
       "created": 1796277907997
+    },
+    {
+      "id": "q1a24ebb98c4fregu",
+      "q": "응력 상태가 아래와 같을 때, 선분(a-b)에서 수직응력 $\\sigma_n$과 전단응력은?",
+      "a": "$\\sigma_n = -3.5$MPa (압축), 전단응력 크기 7.5MPa",
+      "e": "덧붙임: 계산으로 마무리\n· $\\sigma_x = 10$, $\\sigma_y = -5$, 전단응력 크기 6 (사진처럼 부호를 정하면 이 요소는 ⊖)\n· 모어원 중심 $C = \\dfrac{10+(-5)}{2} = 2.5$,  반지름 $R = \\sqrt{7.5^2 + 6^2} \\approx 9.6$\n· 선분 a-b는 x축에서 45° 기울어진 면이라 모어원에서는 90°(2θ) 돌린 점을 본다.\n· 식으로 계산 ($\\theta = 45^\\circ$, $\\cos 2\\theta = 0$, $\\sin 2\\theta = 1$):\n  $\\sigma_n = \\dfrac{\\sigma_x+\\sigma_y}{2} + \\dfrac{\\sigma_x-\\sigma_y}{2}\\cos 2\\theta + \\tau_{xy}\\sin 2\\theta = 2.5 + 0 - 6 = -3.5$MPa\n  $\\tau = \\dfrac{\\sigma_x-\\sigma_y}{2}\\sin 2\\theta = 7.5$MPa (크기)\n· 확인: 점 $(-3.5,\\ 7.5)$는 중심에서 $\\sqrt{6^2+7.5^2} = 9.6$ 떨어져 있어 모어원 위의 점이 맞다 (사진의 빨간 점).",
+      "type": "calc",
+      "core": false,
+      "choices": [],
+      "correct": -1,
+      "qimgs": [
+        "data/img/mohr-ab-q.png"
+      ],
+      "imgs": [
+        "data/img/mohr-ab.png"
+      ],
+      "created": 1796617246916
     }
   ]
 }
