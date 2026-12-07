@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T08:52:51Z",
+  "updated": "2026-12-07T08:55:19Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -5666,6 +5666,26 @@
         "data/img/weld-73.png"
       ],
       "created": 1796633571521
+    },
+    {
+      "id": "q1a24fb6f21at4txr",
+      "q": "다음 중 열손실이 가장 작은 용접 방법으로 옳은 것은?",
+      "a": "",
+      "e": "",
+      "type": "theory",
+      "core": false,
+      "choices": [
+        "플래시 용접",
+        "전자빔 용접",
+        "피복아크 용접",
+        "불가시 용접"
+      ],
+      "correct": 3,
+      "qimgs": [],
+      "imgs": [
+        "data/img/weld-79.png"
+      ],
+      "created": 1796633719322
     }
   ]
 }
