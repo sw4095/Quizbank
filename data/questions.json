@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T09:00:13Z",
+  "updated": "2026-12-07T09:03:27Z",
   "questions": [
     {
       "id": "qmw8pjktdlpofr",
@@ -5708,6 +5708,21 @@
         "data/img/butt-weld-82.png"
       ],
       "created": 1796634013214
+    },
+    {
+      "id": "q1a24fbe64f57lkgt",
+      "q": "두께가 같은 두 판재를 맞대기 용접하였을 경우 판재에 인장하중 $W$가 작용하였을 때 인장하중 $W$에 대한 인장응력($\\sigma$)은? [단, 용접길이는 $L$이며 판재의 두께는 $t$이다]",
+      "a": "$\\sigma = \\dfrac{W}{tL}$",
+      "e": "정답 $\\sigma = \\dfrac{W}{tL}$\n맞대기 용접은 같은 두께의 두 판을 끝과 끝을 맞대고, 맞닿은 이음매를 따라 용접해 하나의 판처럼 붙이는 방법이다. (아래 그림)\n· 판을 양쪽에서 잡아당기면(W) 하중이 용접부를 지나간다.\n· 하중을 견디는 면 = 용접부의 단면 = 두께 $t$ × 용접 길이 $L$\n· 응력 = 하중 ÷ 면적 → $\\sigma = \\dfrac{W}{tL}$\n(82번 문제: $\\dfrac{64000}{2 \\times 40} = 800kgf/cm^2$ 도 같은 식)",
+      "type": "calc",
+      "core": false,
+      "choices": [],
+      "correct": -1,
+      "qimgs": [],
+      "imgs": [
+        "data/img/butt-weld-86.png"
+      ],
+      "created": 1796634207477
     }
   ]
 }
