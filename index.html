@@ -564,23 +564,33 @@ E: 해설 (선택, 여러 줄 가능)
   // ================= 불러오기 =================
   async function loadQuestions() {
     loadError = "";
+    const loadPublic = async () => {
+      const r = await fetch(DATA_PATH + "?t=" + Date.now(), { cache: "no-store" });
+      if (r.status === 404) return [];
+      if (!r.ok) throw new Error("load");
+      const d = await r.json(); return Array.isArray(d.questions) ? d.questions : [];
+    };
     try {
       if (admin) {
-        const cur = await ghGetJSONFile(DATA_PATH);
-        questions = (cur.data && Array.isArray(cur.data.questions)) ? cur.data.questions : [];
+        try {
+          const cur = await ghGetJSONFile(DATA_PATH);
+          questions = (cur.data && Array.isArray(cur.data.questions)) ? cur.data.questions : [];
+        } catch (e) {
+          // 토큰이 만료되는 등 저장소에서 못 읽으면 공개 사이트 파일로 문제는 계속 보여 준다
+          questions = await loadPublic();
+          loadError = friendly(e) + " (문제는 공개 사이트 파일로 불러왔어요. 추가·수정·기록 동기화는 다시 로그인한 뒤 돼요.)";
+        }
       } else {
-        const r = await fetch(DATA_PATH + "?t=" + Date.now(), { cache: "no-store" });
-        if (r.status === 404) questions = [];
-        else if (!r.ok) throw new Error("load");
-        else { const d = await r.json(); questions = Array.isArray(d.questions) ? d.questions : []; }
+        questions = await loadPublic();
       }
     } catch (e) {
-      loadError = admin ? friendly(e) : "문제를 불러오지 못했어요. 새로고침해 보세요.";
+      loadError = "문제를 불러오지 못했어요. 새로고침해 보세요.";
       if (!questions.length) questions = [];
     }
     questions.forEach(normalize);
     ready = true;
     render();
+    if (loadError && questions.length) showToast("관리자 토큰이 만료됐거나 맞지 않아요. 문제는 그대로 풀 수 있고, ‘관리’ 탭에서 새 토큰으로 다시 로그인하면 추가·수정·기록 공유가 다시 돼요.", null);
   }
 
   // ================= 사진 =================
