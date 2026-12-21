@@ -82,6 +82,8 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, label.btn:foc
 .ans { font-size: 18px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ans > span { background: linear-gradient(transparent 55%, var(--mark) 55%); }
 .exp { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.exp-edit { width: 100%; box-sizing: border-box; min-height: 140px; font: inherit; line-height: 1.6; padding: 10px 12px; border: 1px solid var(--line, #ccc); border-radius: 10px; resize: vertical; }
 .math { white-space: nowrap; display: inline-block; margin: 3px 0; line-height: 1.2; }
 .math .katex { font-size: 1.08em; }
 .ans .math .katex span { background: none; }
@@ -817,9 +819,13 @@ E: 해설 (선택, 여러 줄 가능)
       }
       box.appendChild(el("div", null, el("div", { class: "label", text: "답" }), el("div", { class: "ans" }, el("span", { rich: answerText(it) }))));
       const hasText = it.e && it.e.trim(), hasImg = it.imgs.length;
-      if (hasText || hasImg) {
-        const ex = el("div", null, el("div", { class: "label", text: "해설" }));
-        if (hasText) ex.appendChild(el("div", { class: "exp", rich: it.e }));
+      if (hasText || hasImg || admin) {
+        const head = el("div", { class: "label exp-head", text: "해설" });
+        if (admin && expEdit.id !== it.id) head.appendChild(el("button", { type: "button", class: "btn small", text: hasText ? "해설 수정" : "해설 추가",
+          onclick: () => { expEdit = { id: it.id, draft: it.e || "", saving: false }; renderQuiz(); const t = $("expEditBox"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } } }));
+        const ex = el("div", null, head);
+        if (admin && expEdit.id === it.id) ex.appendChild(expEditor(it));
+        else if (hasText) ex.appendChild(el("div", { class: "exp", rich: it.e }));
         if (hasImg) ex.appendChild(photoBlock(it.imgs, "해설 사진"));
         box.appendChild(ex);
       }
@@ -829,6 +835,33 @@ E: 해설 (선택, 여러 줄 가능)
         el("button", { class: "btn drop", text: "이후로 안 보기", onclick: () => next(it, true) })));
       card.appendChild(el("div", { class: "hint", text: "단축키: 1 다음에 또 보기 · 2 이후로 안 보기 · 사진은 누르면 크게 보여요" }));
     }
+  }
+
+  // 문제 풀기 화면에서 바로 해설 글 고치기 (관리자). 입력 중인 글은 expEdit.draft 에 두어 화면이 다시 그려져도 남게 함
+  let expEdit = { id: null, draft: "", saving: false };
+  function expEditor(it) {
+    const ta = el("textarea", { id: "expEditBox", class: "exp-edit", rows: 8 });
+    ta.value = expEdit.draft;
+    const fit = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 4, 600) + "px"; };
+    ta.addEventListener("input", () => { expEdit.draft = ta.value; fit(); });
+    setTimeout(fit, 0);
+    const save = el("button", { type: "button", class: "btn primary small", text: expEdit.saving ? "저장하는 중…" : "저장" });
+    save.disabled = expEdit.saving;
+    save.addEventListener("click", async () => {
+      const text = expEdit.draft;
+      expEdit.saving = true; renderQuiz();
+      try {
+        await mutateQuestions(list => list.map(x => x.id === it.id ? Object.assign({}, x, { e: text }) : x), "해설 수정: " + label(it.q));
+        expEdit = { id: null, draft: "", saving: false }; renderQuiz();
+        showToast("해설을 저장했어요.", null);
+      } catch (e) { expEdit.saving = false; renderQuiz(); showToast(friendly(e), null); }
+    });
+    const cancel = el("button", { type: "button", class: "btn small", text: "취소", onclick: () => { expEdit = { id: null, draft: "", saving: false }; renderQuiz(); } });
+    cancel.disabled = expEdit.saving;
+    ta.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); save.click(); } });
+    return el("div", { class: "exp-editor" }, ta,
+      el("div", { class: "hint", text: "**굵게** · [작게]…[/작게] · 수식은 $\\dfrac{1}{2}$ 처럼 · Ctrl+Enter로 저장 · 해설 사진은 ‘수정’ 버튼에서 바꿔요" }),
+      el("div", { class: "actions", style: "margin-top:8px" }, cancel, save));
   }
 
   // [임시] 기계공작법 분류로 풀 때만 보이는 '이론으로 이동' 버튼 (기계공작법 분류를 없앨 때 함께 삭제)
@@ -890,6 +923,7 @@ E: 해설 (선택, 여러 줄 가능)
   }
 
   function next(it, drop) {
+    expEdit = { id: null, draft: "", saving: false };
     lastId = it.id; sessionCount++;
     markDone(it.id);
     bumpProgress("reviews", it.id);
