@@ -592,7 +592,7 @@ E: 해설 (선택, 여러 줄 가능)
     questions.forEach(normalize);
     ready = true;
     render();
-    if (loadError && questions.length) showToast("관리자 토큰이 만료됐거나 맞지 않아요. 문제는 그대로 풀 수 있고, ‘관리’ 탭에서 새 토큰으로 다시 로그인하면 추가·수정·기록 공유가 다시 돼요.", null);
+    if (loadError && questions.length) showToast(loadError, null);
   }
 
   // ================= 사진 =================
